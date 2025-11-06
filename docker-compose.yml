@@ -1,0 +1,15 @@
+services:
+  cam2web:
+    build:
+      context: .
+      dockerfile: Dockerfile      
+    container_name: cam2web
+    privileged: true
+    ports:
+      - 8000:8000 
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    volumes:
+      - /dev/video0:/dev/video0 # you might need to adjust this devices
+      - /dev/video1:/dev/video1
